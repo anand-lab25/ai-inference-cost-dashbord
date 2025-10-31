@@ -1,0 +1,24 @@
+global:
+  scrape_interval: 15s # how often to scrape targets
+  evaluation_interval: 15s
+
+scrape_configs:
+  # Scrape Prometheus itself
+  - job_name: "prometheus"
+    static_configs:
+      - targets: ["localhost:9090"]
+
+  # Scrape LocalAI metrics (if LocalAI exposes /metrics)
+  - job_name: "localai"
+    static_configs:
+      - targets: ["localai:8080"]
+
+  # Scrape Grafana metrics (Grafana exposes /metrics if enabled)
+  - job_name: "grafana"
+    static_configs:
+      - targets: ["grafana:3000"]
+
+  # Example: Node exporter (if you add it later for host metrics)
+  # - job_name: "node"
+  #   static_configs:
+  #     - targets: ["node-exporter:9100"]
